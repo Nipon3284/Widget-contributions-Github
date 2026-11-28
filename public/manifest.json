@@ -1,0 +1,17 @@
+{
+  "name": "CommitPane — GitHub Contributions Widget",
+  "short_name": "CommitPane",
+  "description": "Widget desktop modern untuk memantau kontribusi GitHub setahun terakhir secara real-time.",
+  "start_url": "/?widget=1",
+  "display": "standalone",
+  "background_color": "#0B0F14",
+  "theme_color": "#0B0F14",
+  "icons": [
+    {
+      "src": "/widget-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

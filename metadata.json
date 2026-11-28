@@ -1,0 +1,8 @@
+{
+  "name": "CommitPane",
+  "description": "Widget desktop modern untuk memantau kontribusi GitHub setahun terakhir secara real-time langsung dari laptop Anda.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
