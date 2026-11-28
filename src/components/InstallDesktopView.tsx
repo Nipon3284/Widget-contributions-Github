@@ -40,11 +40,23 @@ export function InstallDesktopView({
   onEnterWidgetMode,
 }: InstallDesktopViewProps) {
   const [copiedUrl, setCopiedUrl] = useState(false);
+  const [copiedCmd, setCopiedCmd] = useState(false);
   const [downloadedFile, setDownloadedFile] = useState(false);
 
   const origin =
     typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000';
   const directWidgetUrl = buildWidgetUrl(origin, settings);
+  const desktopCmd = 'cd desktop-widget && npm install && npm start';
+
+  const handleCopyCmd = async () => {
+    try {
+      await navigator.clipboard.writeText(desktopCmd);
+      setCopiedCmd(true);
+      setTimeout(() => setCopiedCmd(false), 2200);
+    } catch {
+      setCopiedCmd(false);
+    }
+  };
 
   const handleCopyUrl = async () => {
     try {
@@ -93,6 +105,41 @@ export function InstallDesktopView({
           langsung di desktop macOS, Windows, atau Linux Anda secara real-time.
         </p>
       </div>
+
+      {/* Native Desktop Widget (No Browser / No Localhost) */}
+      <section className="rounded-xl border border-emerald-500/30 bg-[#0F141B] p-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-base font-semibold text-slate-100">
+              Widget Desktop Native (Tanpa Browser &amp; Tanpa Localhost)
+            </h2>
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
+              Folder <span className="font-mono-tabular text-slate-200">desktop-widget/</span> sudah disertakan di dalam proyek ini. Saat proyek dibuka di Google Antigravity atau laptop Anda, jalankan perintah berikut untuk memunculkan widget desktop transparan tanpa bingkai browser yang bisa digeser dan diklik kanan langsung di layar laptop:
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleCopyCmd}
+            className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 whitespace-nowrap shrink-0 transition-colors hover:bg-emerald-400"
+          >
+            {copiedCmd ? (
+              <>
+                <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Perintah Tersalin</span>
+              </>
+            ) : (
+              <>
+                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Salin Perintah</span>
+              </>
+            )}
+          </button>
+        </div>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-white/[0.08] bg-[#090D12] px-3.5 py-2.5 font-mono-tabular text-xs text-emerald-300">
+          <span>{desktopCmd}</span>
+          <span className="text-slate-500">Build .exe / .dmg: npm run dist</span>
+        </div>
+      </section>
 
       {/* 2x2 Action Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

@@ -1,0 +1,30 @@
+{
+  "name": "commitpane-desktop-widget",
+  "version": "1.0.0",
+  "description": "Widget desktop native CommitPane untuk memantau kontribusi GitHub setahun terakhir secara real-time tanpa browser.",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.commitpane.desktopwidget",
+    "productName": "CommitPane Widget",
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "target": ["dmg"]
+    },
+    "win": {
+      "target": ["nsis", "portable"]
+    },
+    "linux": {
+      "target": ["AppImage"]
+    }
+  }
+}
